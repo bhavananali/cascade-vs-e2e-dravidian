@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "dravidian-s2st"
+version = "1.0.0"
+description = "Cascaded Modular vs End-to-End Speech-to-Speech Translation for Dravidian Languages (ACL 2026 DravidianLangTech)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Bhavana Nali" },
+  { name = "Abhik Jana" },
+]
+requires-python = ">=3.9"
+keywords = ["speech translation", "Dravidian languages", "NLP", "LoRA", "SeamlessM4T", "IndicTrans2"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "torch>=2.0.0",
+  "torchaudio>=2.0.0",
+  "transformers>=4.40.0",
+  "datasets>=2.18.0",
+  "accelerate>=0.27.0",
+  "peft>=0.10.0",
+  "soundfile>=0.12.1",
+  "sacrebleu>=2.3.0",
+  "unbabel-comet>=2.2.0",
+  "evaluate>=0.4.1",
+  "jiwer>=3.0.0",
+  "sentence-transformers>=2.7.0",
+  "scipy>=1.11.0",
+  "numpy>=1.24.0",
+  "pandas>=2.0.0",
+  "tqdm>=4.65.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/<your-username>/dravidian-s2st"
+Paper    = "https://openreview.net"
+Issues   = "https://github.com/<your-username>/dravidian-s2st/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,35 @@
+# Core ML
+torch>=2.0.0
+torchaudio>=2.0.0
+transformers>=4.40.0
+datasets>=2.18.0
+accelerate>=0.27.0
+
+# LoRA / PEFT
+peft>=0.10.0
+
+# ASR
+soundfile>=0.12.1
+
+# MT — install separately:
+#   pip install git+https://github.com/VarunGumma/IndicTransToolkit.git
+
+# TTS — install separately:
+#   pip install git+https://github.com/huggingface/parler-tts.git
+
+# Evaluation
+sacrebleu>=2.3.0
+unbabel-comet>=2.2.0
+evaluate>=0.4.1
+jiwer>=3.0.0         # required by huggingface evaluate WER/CER
+
+# Sentence embeddings (for DL→DL MKB alignment)
+sentence-transformers>=2.7.0
+scipy>=1.11.0
+
+# Data
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Utilities
+tqdm>=4.65.0

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-import-check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install core dependencies (CPU-only torch for CI speed)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers datasets accelerate peft soundfile \
+                      sacrebleu unbabel-comet evaluate jiwer \
+                      sentence-transformers scipy numpy pandas tqdm
+
+      - name: Check scripts parse without error
+        run: |
+          python -c "import ast, pathlib
+          for p in pathlib.Path('src').glob('*.py'):
+              ast.parse(p.read_text())
+              print(f'OK: {p}')
+          for p in pathlib.Path('scripts').glob('*.py'):
+              ast.parse(p.read_text())
+              print(f'OK: {p}')
+          "
+
+      - name: Verify argparse CLIs expose --help
+        run: |
+          python src/cascaded_zeroshot.py --help
+          python src/e2e_seamless.py --help
+          python scripts/run_all_zeroshot.py --help || true

@@ -1,0 +1,41 @@
+# configs/finetune_default.yaml
+# Default LoRA fine-tuning hyperparameters — matches paper (§3).
+
+# Language pair
+src: eng_Latn
+tgt: tel_Telu
+dataset: mkb
+
+# LoRA
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.1
+target_modules:
+  - q_proj
+  - v_proj
+  - k_proj
+  - out_proj
+
+# Training
+learning_rate: 1.0e-4
+lr_schedule: constant_with_warmup
+warmup_steps: 400
+max_steps: 4000
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8       # effective batch size = 8
+
+# Checkpointing
+output_dir: lora_output
+save_steps: 500
+eval_steps: 500
+metric_for_best_model: eval_BLEU
+greater_is_better: true
+load_best_model_at_end: true
+
+# Data
+seed: 42
+labse_threshold: 0.6                 # cosine similarity cutoff for DL→DL MKB alignment
+
+# Evaluation after fine-tuning
+run_eval_after_train: true
+eval_output_dir: outputs/finetuned

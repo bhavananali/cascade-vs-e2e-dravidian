@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+*.pyd
+
+# Virtual environments
+.env
+.venv/
+venv/
+env/
+
+# Data and generated outputs
+lora_data/
+lora_output/
+e2e_lora/
+outputs/
+*.wav
+*.mp3
+*.json
+!evaluation/README.md        # keep the README, not result JSONs
+
+# HuggingFace cache (can be large)
+.cache/
+hub/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+wandb/
+runs/

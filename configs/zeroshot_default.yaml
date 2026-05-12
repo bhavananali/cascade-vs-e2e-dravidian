@@ -1,0 +1,23 @@
+# configs/zeroshot_default.yaml
+# Default configuration for zero-shot cascaded and E2E evaluation.
+# Override any value via CLI flags (they take precedence).
+
+# Source / target language pair (IndicTrans2 / Seamless codes)
+src: eng_Latn
+tgt: tel_Telu
+
+# Dataset: "fleurs" or "mkb" (Mann-ki-Baat)
+dataset: fleurs
+
+# Output directory for generated .wav files and metric JSON
+output_dir: outputs/zeroshot
+
+# Evaluation
+batch_size: 8
+seed: 42
+
+# Back-ASR model for WER/CER (IndicConformer)
+back_asr_model: ai4bharat/indicconformer_stt_hi_hybrid_rnnt_large
+
+# Devices
+device: cuda          # "cpu" for CPU-only machines
