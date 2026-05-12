@@ -1,0 +1,30 @@
+name: dravidian-s2st
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - cudatoolkit=11.8          # change to 12.1 if using CUDA 12
+  - pip:
+      - torch>=2.0.0
+      - torchaudio>=2.0.0
+      - transformers>=4.40.0
+      - datasets>=2.18.0
+      - accelerate>=0.27.0
+      - peft>=0.10.0
+      - soundfile>=0.12.1
+      - sacrebleu>=2.3.0
+      - unbabel-comet>=2.2.0
+      - evaluate>=0.4.1
+      - jiwer>=3.0.0
+      - sentence-transformers>=2.7.0
+      - scipy>=1.11.0
+      - numpy>=1.24.0
+      - pandas>=2.0.0
+      - tqdm>=4.65.0
+      # Install these manually after env activation (see README):
+      # pip install git+https://github.com/VarunGumma/IndicTransToolkit.git
+      # pip install git+https://github.com/huggingface/parler-tts.git
